@@ -7,20 +7,20 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,800;9..144,900&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
 @page { size: A4; margin: 0; }
 
 :root{
-  --ink:#0B1220;
-  --ink-2:#1E293B;
-  --body:#334155;
-  --muted:#64748B;
-  --line:#E6EAF2;
-  --soft:#F8FAFC;
-  --accent:#4F46E5;
-  --accent-2:#06B6D4;
+  --ink:#1C1917;
+  --ink-2:#292524;
+  --body:#44403C;
+  --muted:#78716C;
+  --line:#E7E5E4;
+  --soft:#FAFAF9;
+  --accent:#D97757;
+  --accent-2:#F0A887;
   --radius:14px;
 }
 
@@ -37,7 +37,7 @@ body{
   font-size:10.5pt;
   line-height:1.55;
   color:var(--body);
-  background:#E9EDF5;
+  background:#F5F2ED;
   -webkit-font-smoothing:antialiased;
   counter-reset:pg;
 }
@@ -55,7 +55,7 @@ h1,h2,h3,p{margin:0;}
   overflow:hidden;
   display:flex;
   flex-direction:column;
-  box-shadow:0 12px 44px rgba(15,23,42,.16);
+  box-shadow:0 12px 44px rgba(60,40,30,.14);
   border-radius:3px;
   counter-increment:pg;
   page-break-after:always;
@@ -74,12 +74,12 @@ h1,h2,h3,p{margin:0;}
   transition:outline-color .15s ease;
 }
 [contenteditable="true"]:hover{
-  outline:1px dashed rgba(79,70,229,.45);
+  outline:1px dashed rgba(217,119,87,.45);
   outline-offset:2px;
   border-radius:3px;
 }
 [contenteditable="true"]:focus{
-  outline:2px solid #818CF8;
+  outline:2px solid #F0A887;
   outline-offset:2px;
   border-radius:3px;
 }
@@ -91,13 +91,11 @@ h1,h2,h3,p{margin:0;}
   cursor:pointer;
   transition:border-color .2s ease, background-color .2s ease;
 }
-.blank-area:hover{ border-color:#4F46E5; background-color:#F5F7FF; }
-.photo-slot:hover{ border-color:#4F46E5; background-color:#F5F7FF; }
+.blank-area:hover{ border-color:#D97757; background-color:#FDF5EF; }
+.photo-slot:hover{ border-color:#D97757; background-color:#FDF5EF; }
 
 /* ============================================================
    PRINT FIXES
-   - removes shadows that print as grey smudges
-   - fixes transparent gradient text (was printing as invisible)
    ============================================================ */
 @media print{
   body{background:#fff;}
@@ -127,8 +125,8 @@ h1,h2,h3,p{margin:0;}
     background:none !important;
     -webkit-background-clip:initial !important;
     background-clip:initial !important;
-    -webkit-text-fill-color:#A5B4FC !important;
-    color:#A5B4FC !important;
+    -webkit-text-fill-color:#F0A887 !important;
+    color:#F0A887 !important;
   }
 
   /* Thank-you title — same issue */
@@ -136,8 +134,8 @@ h1,h2,h3,p{margin:0;}
     background:none !important;
     -webkit-background-clip:initial !important;
     background-clip:initial !important;
-    -webkit-text-fill-color:#ffffff !important;
-    color:#ffffff !important;
+    -webkit-text-fill-color:#FBC9A8 !important;
+    color:#FBC9A8 !important;
   }
 }
 
@@ -148,31 +146,31 @@ h1,h2,h3,p{margin:0;}
   background:rgba(255,255,255,.88);
   backdrop-filter:blur(16px);
   -webkit-backdrop-filter:blur(16px);
-  border-bottom:1px solid rgba(15,23,42,.09);
+  border-bottom:1px solid rgba(28,25,23,.09);
   font-size:13px;
 }
 .tb-info{display:flex;align-items:center;gap:10px;}
 .tb-dot{
   width:10px;height:10px;border-radius:50%;
-  background:linear-gradient(135deg,#4F46E5,#06B6D4);
-  box-shadow:0 0 0 4px rgba(79,70,229,.14);
+  background:linear-gradient(135deg,#D97757,#F0A887);
+  box-shadow:0 0 0 4px rgba(217,119,87,.16);
 }
 .tb-info strong{display:block;color:var(--ink);font-size:13px;letter-spacing:-.01em;}
 .tb-info span{display:block;color:var(--muted);font-size:11px;}
 .tb-tip{
   margin-left:auto;color:var(--muted);font-size:11.5px;
-  padding:6px 14px;border-radius:99px;background:#F1F5F9;border:1px solid #E2E8F0;
+  padding:6px 14px;border-radius:99px;background:#FAF3EC;border:1px solid #EBDDD1;
 }
 .tb-tip b{color:var(--ink-2);font-weight:600;}
 .btn-print{
   display:inline-flex;align-items:center;gap:8px;
   padding:9px 18px;border:0;border-radius:10px;cursor:pointer;
   font-family:inherit;font-size:12.5px;font-weight:600;color:#fff;
-  background:linear-gradient(135deg,#4F46E5,#4338CA);
-  box-shadow:0 6px 18px rgba(79,70,229,.32);
+  background:linear-gradient(135deg,#D97757,#B85C3E);
+  box-shadow:0 6px 18px rgba(217,119,87,.32);
   transition:transform .15s ease, box-shadow .15s ease;
 }
-.btn-print:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(79,70,229,.4);}
+.btn-print:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(217,119,87,.4);}
 .btn-print svg{width:15px;height:15px;}
 
 .kicker{
@@ -184,15 +182,15 @@ h1,h2,h3,p{margin:0;}
   padding-bottom:5mm;border-bottom:1px solid var(--line);margin-bottom:7mm;
 }
 .p-head h2{
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:21pt;font-weight:800;letter-spacing:-.025em;color:var(--ink);line-height:1.1;
+  font-family:'Fraunces',Georgia,serif;
+  font-size:23pt;font-weight:700;letter-spacing:-.015em;color:var(--ink);line-height:1.08;
 }
 .head-sub{margin-top:2mm;font-size:9.5pt;color:var(--muted);}
 .p-head-ic{
   flex:none;width:13mm;height:13mm;border-radius:14px;
   display:grid;place-items:center;color:#fff;
   background:linear-gradient(140deg,var(--m,var(--accent)),var(--m2,var(--accent-2)));
-  box-shadow:0 8px 20px rgba(15,23,42,.16);
+  box-shadow:0 8px 20px rgba(60,30,20,.16);
 }
 .p-head-ic svg{width:6.2mm;height:6.2mm;}
 
@@ -200,7 +198,7 @@ h1,h2,h3,p{margin:0;}
   margin-top:auto;padding-top:4mm;border-top:1px solid var(--line);
   display:flex;align-items:center;justify-content:space-between;
   font-size:7.8pt;letter-spacing:.1em;text-transform:uppercase;
-  color:#94A3B8;font-weight:600;
+  color:#A8A29E;font-weight:600;
 }
 .pg-num::before{content:counter(pg);}
 
@@ -213,9 +211,9 @@ h1,h2,h3,p{margin:0;}
   overflow:hidden;
   border-radius:0 0 34px 34px;
   background:
-    radial-gradient(760px 420px at 92% -18%, rgba(99,102,241,.62), transparent 62%),
-    radial-gradient(680px 420px at -12% 92%, rgba(6,182,212,.34), transparent 62%),
-    linear-gradient(140deg,#0A101D 0%,#121C33 48%,#1B2750 100%);
+    radial-gradient(760px 420px at 92% -18%, rgba(217,119,87,.55), transparent 62%),
+    radial-gradient(680px 420px at -12% 92%, rgba(240,168,135,.28), transparent 62%),
+    linear-gradient(140deg,#18181B 0%,#27272A 48%,#3D221A 100%);
 }
 .cover-hero::after{
   content:"";position:absolute;inset:0;
@@ -236,10 +234,10 @@ h1,h2,h3,p{margin:0;}
 }
 .brand-mark{
   width:7mm;height:7mm;border-radius:8px;display:grid;place-items:center;
-  background:linear-gradient(140deg,rgba(255,255,255,.28),rgba(255,255,255,.07));
-  border:1px solid rgba(255,255,255,.22);
+  background:linear-gradient(140deg,rgba(240,168,135,.32),rgba(240,168,135,.08));
+  border:1px solid rgba(240,168,135,.3);
 }
-.brand-mark svg{width:3.4mm;height:3.4mm;color:#fff;}
+.brand-mark svg{width:3.4mm;height:3.4mm;color:#FBC9A8;}
 .brand-year{
   font-size:8pt;letter-spacing:.16em;color:rgba(255,255,255,.55);font-weight:600;
 }
@@ -252,12 +250,12 @@ h1,h2,h3,p{margin:0;}
   color:rgba(255,255,255,.62);margin-bottom:5mm;
 }
 .hero-copy h1{
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:33pt;font-weight:800;line-height:1.02;letter-spacing:-.035em;
+  font-family:'Fraunces',Georgia,serif;
+  font-size:34pt;font-weight:800;line-height:1.02;letter-spacing:-.02em;
   color:#fff;
 }
 .hero-copy h1 .grad{
-  background:linear-gradient(100deg,#A5B4FC 0%,#67E8F9 55%,#A5B4FC 100%);
+  background:linear-gradient(100deg,#F0A887 0%,#FFD4B5 55%,#F0A887 100%);
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
 }
@@ -314,21 +312,21 @@ h1,h2,h3,p{margin:0;}
 .info-ic{
   flex:none;width:9.5mm;height:9.5mm;border-radius:11px;
   display:grid;place-items:center;color:var(--accent);
-  background:linear-gradient(150deg,#EEF2FF,#E0F2FE);
-  border:1px solid #E4E9F7;
+  background:linear-gradient(150deg,#FDF5EF,#FDEEE5);
+  border:1px solid #F2DDCF;
 }
 .info-ic svg{width:4.4mm;height:4.4mm;}
-.info-lbl{font-size:6.9pt;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#94A3B8;line-height:1.4;}
+.info-lbl{font-size:6.9pt;letter-spacing:.13em;text-transform:uppercase;font-weight:700;color:#A8A29E;line-height:1.4;}
 .info-val{font-size:9.4pt;font-weight:600;color:var(--ink);line-height:1.4;}
 
 .cover-strip{
   margin-top:auto;padding-top:7mm;border-top:1px solid var(--line);
   display:flex;align-items:center;justify-content:space-between;
   font-size:8pt;letter-spacing:.12em;text-transform:uppercase;
-  color:#94A3B8;font-weight:600;
+  color:#A8A29E;font-weight:600;
 }
 .cover-strip .dotsep{display:flex;gap:3mm;align-items:center;}
-.cover-strip .dotsep i{width:3px;height:3px;border-radius:50%;background:#CBD5E1;display:block;}
+.cover-strip .dotsep i{width:3px;height:3px;border-radius:50%;background:#D6D3D1;display:block;}
 
 .tbl-wrap{
   border:1px solid var(--line);border-radius:var(--radius);
@@ -345,10 +343,10 @@ h1,h2,h3,p{margin:0;}
   padding:3.4mm 4.5mm;border-top:1px solid var(--line);
   vertical-align:top;color:var(--body);line-height:1.45;
 }
-.tbl tbody tr:nth-child(even){background:#FBFCFE;}
+.tbl tbody tr:nth-child(even){background:#FBF9F5;}
 .tbl tbody td:first-child{font-weight:700;color:var(--ink);white-space:nowrap;}
 .tbl .day{font-weight:700;color:var(--ink);white-space:nowrap;}
-.tbl .sub{display:block;font-size:7.6pt;color:#94A3B8;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:.6mm;}
+.tbl .sub{display:block;font-size:7.6pt;color:#A8A29E;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:.6mm;}
 
 .pill{
   display:inline-block;padding:1.1mm 3mm;border-radius:99px;
@@ -357,7 +355,7 @@ h1,h2,h3,p{margin:0;}
 }
 .pill.done{background:#DCFCE7;color:#15803D;}
 .pill.prog{background:#FEF3C7;color:#B45309;}
-.pill.plan{background:#E2E8F0;color:#475569;}
+.pill.plan{background:#F5E6DD;color:#7C5A47;}
 
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:6mm;}
 
@@ -365,7 +363,7 @@ h1,h2,h3,p{margin:0;}
   border:1px solid var(--line);border-radius:var(--radius);
   padding:5.5mm 6mm;background:#fff;
 }
-.card--tint{background:linear-gradient(170deg,#F8FAFF,#FFFFFF);}
+.card--tint{background:linear-gradient(170deg,#FBF8F4,#FFFFFF);}
 
 .card-head{display:flex;align-items:center;gap:3mm;margin-bottom:4mm;}
 .card-ic{
@@ -395,9 +393,9 @@ h1,h2,h3,p{margin:0;}
 .page--module{
   padding:0;color:#fff;overflow:hidden;
   background:
-    radial-gradient(900px 560px at 88% -12%, rgba(255,255,255,.16), transparent 62%),
-    radial-gradient(700px 480px at -10% 105%, rgba(255,255,255,.10), transparent 62%),
-    linear-gradient(158deg,#0A101D 0%,#121C33 42%, var(--m) 148%);
+    radial-gradient(900px 560px at 88% -12%, rgba(240,168,135,.22), transparent 62%),
+    radial-gradient(700px 480px at -10% 105%, rgba(240,168,135,.10), transparent 62%),
+    linear-gradient(158deg,#18181B 0%,#27272A 42%, var(--m) 148%);
 }
 .mod-grid{
   position:absolute;inset:0;
@@ -410,8 +408,8 @@ h1,h2,h3,p{margin:0;}
 }
 .mod-num{
   position:absolute;right:8mm;bottom:2mm;
-  font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;
-  font-size:210pt;line-height:.78;letter-spacing:-.05em;
+  font-family:'Fraunces',Georgia,serif;font-weight:800;
+  font-size:230pt;line-height:.78;letter-spacing:-.05em;
   color:rgba(255,255,255,.06);
   pointer-events:none;
 }
@@ -433,8 +431,8 @@ h1,h2,h3,p{margin:0;}
   color:rgba(255,255,255,.6);margin-bottom:5mm;
 }
 .mod-title{
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:37pt;font-weight:800;line-height:1.02;letter-spacing:-.04em;color:#fff;
+  font-family:'Fraunces',Georgia,serif;
+  font-size:39pt;font-weight:800;line-height:1.02;letter-spacing:-.02em;color:#fff;
 }
 .mod-sub{
   margin-top:6mm;font-size:10pt;font-weight:500;color:rgba(255,255,255,.7);
@@ -460,6 +458,53 @@ h1,h2,h3,p{margin:0;}
   color:rgba(255,255,255,.45);
 }
 
+/* ---------- Module page controls (add/remove assignment pages) ---------- */
+.mod-controls{
+  display:flex;
+  gap:3mm;
+  margin-top:6mm;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.mod-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:1.5mm;
+  padding:2.2mm 4.5mm;
+  border-radius:99px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.2);
+  color:rgba(255,255,255,.85);
+  font-family:inherit;
+  font-size:7.8pt;
+  font-weight:600;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  cursor:pointer;
+  transition:all .15s ease;
+  user-select:none;
+}
+.mod-btn:hover{
+  background:rgba(255,255,255,.2);
+  border-color:rgba(255,255,255,.4);
+  color:#fff;
+}
+.mod-btn.add:hover{
+  background:rgba(134,239,172,.22);
+  border-color:rgba(134,239,172,.55);
+  color:#BBF7D0;
+}
+.mod-btn.remove:hover{
+  background:rgba(252,165,165,.22);
+  border-color:rgba(252,165,165,.55);
+  color:#FECACA;
+}
+.mod-btn:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+  pointer-events:none;
+}
+
 .obj-list{
   list-style:none;margin:0;padding:0;
   display:flex;flex-direction:column;gap:3.4mm;
@@ -480,26 +525,26 @@ h1,h2,h3,p{margin:0;}
 .note-box{
   margin-top:6mm;display:flex;gap:4mm;align-items:flex-start;
   padding:4.5mm 5.5mm;border-radius:12px;
-  background:linear-gradient(150deg,#F5F7FF,#F0F9FF);
-  border:1px solid #E4EBF8;
+  background:linear-gradient(150deg,#FBF3EC,#FDF8F3);
+  border:1px solid #F0E1D5;
 }
 .note-box svg{flex:none;width:5mm;height:5mm;color:var(--m,var(--accent));margin-top:.6mm;}
-.note-box p{font-size:8.9pt;line-height:1.55;color:#475569;}
+.note-box p{font-size:8.9pt;line-height:1.55;color:#57534E;}
 .note-box b{color:var(--ink);font-weight:700;}
 
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:4.5mm;margin-top:6mm;}
 .stat{
   padding:4.5mm 5mm;border-radius:12px;text-align:left;
-  background:linear-gradient(160deg,#F8FAFF,#FFFFFF);
+  background:linear-gradient(160deg,#FBF8F4,#FFFFFF);
   border:1px solid var(--line);
 }
 .stat .v{
-  font-family:'Plus Jakarta Sans',sans-serif;font-size:15pt;font-weight:800;
+  font-family:'Fraunces',Georgia,serif;font-size:16pt;font-weight:700;
   color:var(--m,var(--accent));letter-spacing:-.02em;line-height:1.1;
 }
 .stat .l{
   margin-top:1.4mm;font-size:7.2pt;letter-spacing:.13em;text-transform:uppercase;
-  font-weight:700;color:#94A3B8;
+  font-weight:700;color:#A8A29E;
 }
 
 .blank-head{
@@ -516,22 +561,22 @@ h1,h2,h3,p{margin:0;}
   background:linear-gradient(140deg,var(--m),var(--m2));
 }
 .blank-title{
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:11pt;font-weight:800;letter-spacing:-.01em;color:#CBD5E1;
+  font-family:'Fraunces',Georgia,serif;
+  font-size:12pt;font-weight:700;letter-spacing:-.01em;color:#D6D3D1;
 }
 .blank-area{
   position:relative;
   flex:1;margin-top:6mm;
   border-radius:14px;
-  border:1px dashed #E2E8F0;
+  border:1px dashed #E5DCD2;
   overflow:hidden;
-  background:#FCFDFF;
+  background:#FBF9F5;
 }
 .blank-fallback{
   position:absolute;inset:0;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:4mm;padding:8mm;text-align:center;
-  color:#94A3B8;
+  color:#B8A99C;
   font-size:8pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600;
 }
 .blank-fallback svg{width:11mm;height:11mm;opacity:.45;}
@@ -545,9 +590,9 @@ h1,h2,h3,p{margin:0;}
 .page--thanks{
   padding:0;color:#fff;overflow:hidden;
   background:
-    radial-gradient(900px 560px at 88% -12%, rgba(255,255,255,.14), transparent 62%),
-    radial-gradient(700px 480px at -10% 105%, rgba(255,255,255,.10), transparent 62%),
-    linear-gradient(158deg,#0A101D 0%,#121C33 42%,#4F46E5 148%);
+    radial-gradient(900px 560px at 88% -12%, rgba(240,168,135,.20), transparent 62%),
+    radial-gradient(700px 480px at -10% 105%, rgba(240,168,135,.10), transparent 62%),
+    linear-gradient(158deg,#18181B 0%,#27272A 42%,#7C2D12 148%);
 }
 .thanks-grid{
   position:absolute;inset:0;
@@ -574,15 +619,15 @@ h1,h2,h3,p{margin:0;}
   box-shadow:0 18px 40px rgba(0,0,0,.28);
   margin-bottom:12mm;
 }
-.thanks-icon svg{width:11mm;height:11mm;color:#fff;}
+.thanks-icon svg{width:11mm;height:11mm;color:#FBC9A8;}
 .thanks-kicker{
   font-size:8.4pt;letter-spacing:.32em;text-transform:uppercase;font-weight:700;
   color:rgba(255,255,255,.6);margin-bottom:6mm;
 }
 .thanks-title{
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:52pt;font-weight:800;line-height:1.02;letter-spacing:-.04em;
-  background:linear-gradient(100deg,#A5B4FC 0%,#67E8F9 55%,#A5B4FC 100%);
+  font-family:'Fraunces',Georgia,serif;
+  font-size:56pt;font-weight:800;line-height:1.02;letter-spacing:-.02em;
+  background:linear-gradient(100deg,#F0A887 0%,#FFD4B5 55%,#F0A887 100%);
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
 }
@@ -593,12 +638,12 @@ h1,h2,h3,p{margin:0;}
 }
 .thanks-line{
   width:24mm;height:3px;border-radius:3px;
-  background:linear-gradient(90deg,#A5B4FC,#67E8F9);
+  background:linear-gradient(90deg,#F0A887,#FFD4B5);
   margin:10mm 0 8mm;
 }
 .thanks-name{
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:11pt;font-weight:700;letter-spacing:.04em;color:#fff;
+  font-family:'Fraunces',Georgia,serif;
+  font-size:13pt;font-weight:700;letter-spacing:.02em;color:#fff;
 }
 .thanks-role{
   margin-top:2mm;font-size:8.4pt;letter-spacing:.14em;text-transform:uppercase;
@@ -628,9 +673,9 @@ h1,h2,h3,p{margin:0;}
 .incision-mark svg{width:9mm;height:9mm;color:#fff;}
 .incision-name{
   display:block;
-  font-family:'Plus Jakarta Sans',sans-serif;
-  font-size:13pt;font-weight:800;
-  letter-spacing:.04em;color:#fff;
+  font-family:'Fraunces',Georgia,serif;
+  font-size:14pt;font-weight:800;
+  letter-spacing:.02em;color:#fff;
 }
 .incision-tag{
   display:block;margin-top:1mm;
@@ -647,10 +692,10 @@ h1,h2,h3,p{margin:0;}
     <span class="tb-dot"></span>
     <div>
       <strong>Portfolio Preview — Editable</strong>
-      <span>A4 · 50 pages · click text to edit · click images to upload</span>
+      <span id="page-count-info">A4 · 50 pages · click text to edit · click images to upload</span>
     </div>
   </div>
-  <div class="tb-tip"><b>Click text to edit</b> · <b>Click image areas to upload</b> · Print → <b>Save as PDF</b>, Margins: <b>None</b></div>
+  <div class="tb-tip"><b>Click text</b> · <b>Click images</b> · <b>+/−</b> pages · Print → <b>Save as PDF</b></div>
   <button class="btn-print" type="button" onclick="window.print()">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M6 9V3h12v6"/>
@@ -851,7 +896,7 @@ h1,h2,h3,p{margin:0;}
           <td>MCQ set — 50 questions</td>
         </tr>
         <tr>
-          <td class="day">Tuesday<span class="sub">08:00 – 21:00</span></td>
+          <td class="day">Tuesday<span class="sub">08:00 — 21:00</span></td>
           <td>Metabolism — lecture &amp; pathway diagrams</td>
           <td>Group discussion (glycolysis &amp; TCA)</td>
           <td>Error notebook review</td>
@@ -893,7 +938,7 @@ h1,h2,h3,p{margin:0;}
     </div>
   </div>
 
-  <div class="note-box" style="--m:#4F46E5;">
+  <div class="note-box" style="--m:#D97757;">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M9 18h6M10 21h4"/>
       <path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5.9 1.2.9 1.9v.2h5.2v-.2c0-.7.3-1.4.9-1.9A6 6 0 0 0 12 3Z"/>
@@ -1005,7 +1050,7 @@ h1,h2,h3,p{margin:0;}
      ███  MODULE 01 — CARDIOVASCULAR SYSTEM  ███
      ============================================================ -->
 
-<section class="page page--module" style="--m:#E11D48;--m2:#FB7185;">
+<section class="page page--module" data-module="cvs" style="--m:#E11D48;--m2:#FB7185;">
   <div class="mod-grid"></div>
   <div class="mod-num">01</div>
   <div class="mod-inner">
@@ -1021,6 +1066,10 @@ h1,h2,h3,p{margin:0;}
       <div class="meta-chip"><span>07</span> Objectives</div>
       <div class="meta-chip"><span>07</span> Assignments</div>
       <div class="meta-chip"><span>11h</span> Planned</div>
+    </div>
+    <div class="mod-controls no-print">
+      <button type="button" class="mod-btn remove" onclick="Portfolio.removeAssignment('cvs')">− Remove</button>
+      <button type="button" class="mod-btn add" onclick="Portfolio.addAssignment('cvs')">+ Add page</button>
     </div>
   </div>
   <div class="mod-footbar">
@@ -1115,7 +1164,7 @@ h1,h2,h3,p{margin:0;}
 </section>
 
 <!-- Module 01 · Assignments -->
-<section class="page" style="--m:#E11D48;--m2:#FB7185;">
+<section class="page" data-module="cvs" data-assignment="1" style="--m:#E11D48;--m2:#FB7185;">
   <div class="blank-head"><span class="blank-mod">CardioVascular System</span><span class="blank-title">Assignment 01</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1129,7 +1178,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 01 · CardioVascular System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#E11D48;--m2:#FB7185;">
+<section class="page" data-module="cvs" data-assignment="2" style="--m:#E11D48;--m2:#FB7185;">
   <div class="blank-head"><span class="blank-mod">CardioVascular System</span><span class="blank-title">Assignment 02</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1143,7 +1192,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 01 · CardioVascular System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#E11D48;--m2:#FB7185;">
+<section class="page" data-module="cvs" data-assignment="3" style="--m:#E11D48;--m2:#FB7185;">
   <div class="blank-head"><span class="blank-mod">CardioVascular System</span><span class="blank-title">Assignment 03</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1157,7 +1206,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 01 · CardioVascular System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#E11D48;--m2:#FB7185;">
+<section class="page" data-module="cvs" data-assignment="4" style="--m:#E11D48;--m2:#FB7185;">
   <div class="blank-head"><span class="blank-mod">CardioVascular System</span><span class="blank-title">Assignment 04</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1171,7 +1220,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 01 · CardioVascular System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#E11D48;--m2:#FB7185;">
+<section class="page" data-module="cvs" data-assignment="5" style="--m:#E11D48;--m2:#FB7185;">
   <div class="blank-head"><span class="blank-mod">CardioVascular System</span><span class="blank-title">Assignment 05</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1185,7 +1234,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 01 · CardioVascular System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#E11D48;--m2:#FB7185;">
+<section class="page" data-module="cvs" data-assignment="6" style="--m:#E11D48;--m2:#FB7185;">
   <div class="blank-head"><span class="blank-mod">CardioVascular System</span><span class="blank-title">Assignment 06</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1199,7 +1248,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 01 · CardioVascular System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#E11D48;--m2:#FB7185;">
+<section class="page" data-module="cvs" data-assignment="7" style="--m:#E11D48;--m2:#FB7185;">
   <div class="blank-head"><span class="blank-mod">CardioVascular System</span><span class="blank-title">Assignment 07</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1218,7 +1267,7 @@ h1,h2,h3,p{margin:0;}
      ███  MODULE 02 — RESPIRATORY SYSTEM  ███
      ============================================================ -->
 
-<section class="page page--module" style="--m:#0284C7;--m2:#38BDF8;">
+<section class="page page--module" data-module="resp" style="--m:#0284C7;--m2:#38BDF8;">
   <div class="mod-grid"></div>
   <div class="mod-num">02</div>
   <div class="mod-inner">
@@ -1238,6 +1287,10 @@ h1,h2,h3,p{margin:0;}
       <div class="meta-chip"><span>07</span> Objectives</div>
       <div class="meta-chip"><span>07</span> Assignments</div>
       <div class="meta-chip"><span>11h</span> Planned</div>
+    </div>
+    <div class="mod-controls no-print">
+      <button type="button" class="mod-btn remove" onclick="Portfolio.removeAssignment('resp')">− Remove</button>
+      <button type="button" class="mod-btn add" onclick="Portfolio.addAssignment('resp')">+ Add page</button>
     </div>
   </div>
   <div class="mod-footbar">
@@ -1332,7 +1385,7 @@ h1,h2,h3,p{margin:0;}
 </section>
 
 <!-- Module 02 · Assignments -->
-<section class="page" style="--m:#0284C7;--m2:#38BDF8;">
+<section class="page" data-module="resp" data-assignment="1" style="--m:#0284C7;--m2:#38BDF8;">
   <div class="blank-head"><span class="blank-mod">Respiratory System</span><span class="blank-title">Assignment 01</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1346,7 +1399,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 02 · Respiratory System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#0284C7;--m2:#38BDF8;">
+<section class="page" data-module="resp" data-assignment="2" style="--m:#0284C7;--m2:#38BDF8;">
   <div class="blank-head"><span class="blank-mod">Respiratory System</span><span class="blank-title">Assignment 02</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1360,7 +1413,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 02 · Respiratory System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#0284C7;--m2:#38BDF8;">
+<section class="page" data-module="resp" data-assignment="3" style="--m:#0284C7;--m2:#38BDF8;">
   <div class="blank-head"><span class="blank-mod">Respiratory System</span><span class="blank-title">Assignment 03</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1374,7 +1427,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 02 · Respiratory System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#0284C7;--m2:#38BDF8;">
+<section class="page" data-module="resp" data-assignment="4" style="--m:#0284C7;--m2:#38BDF8;">
   <div class="blank-head"><span class="blank-mod">Respiratory System</span><span class="blank-title">Assignment 04</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1388,7 +1441,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 02 · Respiratory System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#0284C7;--m2:#38BDF8;">
+<section class="page" data-module="resp" data-assignment="5" style="--m:#0284C7;--m2:#38BDF8;">
   <div class="blank-head"><span class="blank-mod">Respiratory System</span><span class="blank-title">Assignment 05</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1402,7 +1455,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 02 · Respiratory System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#0284C7;--m2:#38BDF8;">
+<section class="page" data-module="resp" data-assignment="6" style="--m:#0284C7;--m2:#38BDF8;">
   <div class="blank-head"><span class="blank-mod">Respiratory System</span><span class="blank-title">Assignment 06</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1416,7 +1469,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 02 · Respiratory System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#0284C7;--m2:#38BDF8;">
+<section class="page" data-module="resp" data-assignment="7" style="--m:#0284C7;--m2:#38BDF8;">
   <div class="blank-head"><span class="blank-mod">Respiratory System</span><span class="blank-title">Assignment 07</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1435,7 +1488,7 @@ h1,h2,h3,p{margin:0;}
      ███  MODULE 03 — REPRODUCTIVE SYSTEM  ███
      ============================================================ -->
 
-<section class="page page--module" style="--m:#7C3AED;--m2:#C084FC;">
+<section class="page page--module" data-module="repro" style="--m:#7C3AED;--m2:#C084FC;">
   <div class="mod-grid"></div>
   <div class="mod-num">03</div>
   <div class="mod-inner">
@@ -1455,6 +1508,10 @@ h1,h2,h3,p{margin:0;}
       <div class="meta-chip"><span>07</span> Objectives</div>
       <div class="meta-chip"><span>07</span> Assignments</div>
       <div class="meta-chip"><span>11h</span> Planned</div>
+    </div>
+    <div class="mod-controls no-print">
+      <button type="button" class="mod-btn remove" onclick="Portfolio.removeAssignment('repro')">− Remove</button>
+      <button type="button" class="mod-btn add" onclick="Portfolio.addAssignment('repro')">+ Add page</button>
     </div>
   </div>
   <div class="mod-footbar">
@@ -1549,7 +1606,7 @@ h1,h2,h3,p{margin:0;}
 </section>
 
 <!-- Module 03 · Assignments -->
-<section class="page" style="--m:#7C3AED;--m2:#C084FC;">
+<section class="page" data-module="repro" data-assignment="1" style="--m:#7C3AED;--m2:#C084FC;">
   <div class="blank-head"><span class="blank-mod">Reproductive System</span><span class="blank-title">Assignment 01</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1563,7 +1620,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 03 · Reproductive System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#7C3AED;--m2:#C084FC;">
+<section class="page" data-module="repro" data-assignment="2" style="--m:#7C3AED;--m2:#C084FC;">
   <div class="blank-head"><span class="blank-mod">Reproductive System</span><span class="blank-title">Assignment 02</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1577,7 +1634,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 03 · Reproductive System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#7C3AED;--m2:#C084FC;">
+<section class="page" data-module="repro" data-assignment="3" style="--m:#7C3AED;--m2:#C084FC;">
   <div class="blank-head"><span class="blank-mod">Reproductive System</span><span class="blank-title">Assignment 03</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1591,7 +1648,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 03 · Reproductive System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#7C3AED;--m2:#C084FC;">
+<section class="page" data-module="repro" data-assignment="4" style="--m:#7C3AED;--m2:#C084FC;">
   <div class="blank-head"><span class="blank-mod">Reproductive System</span><span class="blank-title">Assignment 04</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1605,7 +1662,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 03 · Reproductive System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#7C3AED;--m2:#C084FC;">
+<section class="page" data-module="repro" data-assignment="5" style="--m:#7C3AED;--m2:#C084FC;">
   <div class="blank-head"><span class="blank-mod">Reproductive System</span><span class="blank-title">Assignment 05</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1619,7 +1676,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 03 · Reproductive System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#7C3AED;--m2:#C084FC;">
+<section class="page" data-module="repro" data-assignment="6" style="--m:#7C3AED;--m2:#C084FC;">
   <div class="blank-head"><span class="blank-mod">Reproductive System</span><span class="blank-title">Assignment 06</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1633,7 +1690,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 03 · Reproductive System</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#7C3AED;--m2:#C084FC;">
+<section class="page" data-module="repro" data-assignment="7" style="--m:#7C3AED;--m2:#C084FC;">
   <div class="blank-head"><span class="blank-mod">Reproductive System</span><span class="blank-title">Assignment 07</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1652,7 +1709,7 @@ h1,h2,h3,p{margin:0;}
      ███  MODULE 04 — METABOLISM  ███
      ============================================================ -->
 
-<section class="page page--module" style="--m:#F59E0B;--m2:#FBBF24;">
+<section class="page page--module" data-module="metab" style="--m:#F59E0B;--m2:#FBBF24;">
   <div class="mod-grid"></div>
   <div class="mod-num">04</div>
   <div class="mod-inner">
@@ -1667,6 +1724,10 @@ h1,h2,h3,p{margin:0;}
     <div class="mod-meta">
       <div class="meta-chip"><span>03</span> Assignments</div>
     </div>
+    <div class="mod-controls no-print">
+      <button type="button" class="mod-btn remove" onclick="Portfolio.removeAssignment('metab')">− Remove</button>
+      <button type="button" class="mod-btn add" onclick="Portfolio.addAssignment('metab')">+ Add page</button>
+    </div>
   </div>
   <div class="mod-footbar">
     <span>Medical Student Portfolio</span>
@@ -1674,8 +1735,7 @@ h1,h2,h3,p{margin:0;}
   </div>
 </section>
 
-<!-- Module 04 · Assignments (3 pages) -->
-<section class="page" style="--m:#F59E0B;--m2:#FBBF24;">
+<section class="page" data-module="metab" data-assignment="1" style="--m:#F59E0B;--m2:#FBBF24;">
   <div class="blank-head"><span class="blank-mod">Metabolism</span><span class="blank-title">Assignment 01</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1689,7 +1749,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 04 · Metabolism</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#F59E0B;--m2:#FBBF24;">
+<section class="page" data-module="metab" data-assignment="2" style="--m:#F59E0B;--m2:#FBBF24;">
   <div class="blank-head"><span class="blank-mod">Metabolism</span><span class="blank-title">Assignment 02</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1703,7 +1763,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 04 · Metabolism</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#F59E0B;--m2:#FBBF24;">
+<section class="page" data-module="metab" data-assignment="3" style="--m:#F59E0B;--m2:#FBBF24;">
   <div class="blank-head"><span class="blank-mod">Metabolism</span><span class="blank-title">Assignment 03</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1722,7 +1782,7 @@ h1,h2,h3,p{margin:0;}
      ███  MODULE 05 — EARLY PATIENT ENCOUNTER  ███
      ============================================================ -->
 
-<section class="page page--module" style="--m:#10B981;--m2:#34D399;">
+<section class="page page--module" data-module="epe" style="--m:#10B981;--m2:#34D399;">
   <div class="mod-grid"></div>
   <div class="mod-num">05</div>
   <div class="mod-inner">
@@ -1739,6 +1799,10 @@ h1,h2,h3,p{margin:0;}
     <div class="mod-meta">
       <div class="meta-chip"><span>02</span> Assignments</div>
     </div>
+    <div class="mod-controls no-print">
+      <button type="button" class="mod-btn remove" onclick="Portfolio.removeAssignment('epe')">− Remove</button>
+      <button type="button" class="mod-btn add" onclick="Portfolio.addAssignment('epe')">+ Add page</button>
+    </div>
   </div>
   <div class="mod-footbar">
     <span>Medical Student Portfolio</span>
@@ -1746,8 +1810,7 @@ h1,h2,h3,p{margin:0;}
   </div>
 </section>
 
-<!-- Module 05 · Assignments (2 pages) -->
-<section class="page" style="--m:#10B981;--m2:#34D399;">
+<section class="page" data-module="epe" data-assignment="1" style="--m:#10B981;--m2:#34D399;">
   <div class="blank-head"><span class="blank-mod">Early Patient Encounter</span><span class="blank-title">Assignment 01</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1761,7 +1824,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 05 · Early Patient Encounter</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#10B981;--m2:#34D399;">
+<section class="page" data-module="epe" data-assignment="2" style="--m:#10B981;--m2:#34D399;">
   <div class="blank-head"><span class="blank-mod">Early Patient Encounter</span><span class="blank-title">Assignment 02</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1780,7 +1843,7 @@ h1,h2,h3,p{margin:0;}
      ███  MODULE 06 — FORMATIVE EXAMS  ███
      ============================================================ -->
 
-<section class="page page--module" style="--m:#6366F1;--m2:#A78BFA;">
+<section class="page page--module" data-module="formative" style="--m:#6366F1;--m2:#A78BFA;">
   <div class="mod-grid"></div>
   <div class="mod-num">06</div>
   <div class="mod-inner">
@@ -1797,6 +1860,10 @@ h1,h2,h3,p{margin:0;}
     <div class="mod-meta">
       <div class="meta-chip"><span>02</span> Assignments</div>
     </div>
+    <div class="mod-controls no-print">
+      <button type="button" class="mod-btn remove" onclick="Portfolio.removeAssignment('formative')">− Remove</button>
+      <button type="button" class="mod-btn add" onclick="Portfolio.addAssignment('formative')">+ Add page</button>
+    </div>
   </div>
   <div class="mod-footbar">
     <span>Medical Student Portfolio</span>
@@ -1804,8 +1871,7 @@ h1,h2,h3,p{margin:0;}
   </div>
 </section>
 
-<!-- Module 06 · Assignments (2 pages) -->
-<section class="page" style="--m:#6366F1;--m2:#A78BFA;">
+<section class="page" data-module="formative" data-assignment="1" style="--m:#6366F1;--m2:#A78BFA;">
   <div class="blank-head"><span class="blank-mod">Formative Exams</span><span class="blank-title">Assignment 01</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1819,7 +1885,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 06 · Formative Exams</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#6366F1;--m2:#A78BFA;">
+<section class="page" data-module="formative" data-assignment="2" style="--m:#6366F1;--m2:#A78BFA;">
   <div class="blank-head"><span class="blank-mod">Formative Exams</span><span class="blank-title">Assignment 02</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1838,7 +1904,7 @@ h1,h2,h3,p{margin:0;}
      ███  MODULE 07 — INCISION ACADEMY  ███
      ============================================================ -->
 
-<section class="page page--module" style="--m:#0D9488;--m2:#2DD4BF;">
+<section class="page page--module" data-module="incision" style="--m:#0D9488;--m2:#2DD4BF;">
   <div class="mod-grid"></div>
   <div class="mod-num">07</div>
   <div class="mod-inner">
@@ -1858,7 +1924,11 @@ h1,h2,h3,p{margin:0;}
     <h1 class="mod-title">Incision<br>Academy</h1>
     <p class="mod-sub">Surgical Skills · Clinical Training · Professional Development</p>
     <div class="mod-meta">
-      <div class="meta-chip"><span>05</span> Assignments</div>
+      <div class="meta-chip"><span>03</span> Assignments</div>
+    </div>
+    <div class="mod-controls no-print">
+      <button type="button" class="mod-btn remove" onclick="Portfolio.removeAssignment('incision')">− Remove</button>
+      <button type="button" class="mod-btn add" onclick="Portfolio.addAssignment('incision')">+ Add page</button>
     </div>
   </div>
   <div class="mod-footbar">
@@ -1867,8 +1937,7 @@ h1,h2,h3,p{margin:0;}
   </div>
 </section>
 
-<!-- Module 07 · Assignments (5 pages) -->
-<section class="page" style="--m:#0D9488;--m2:#2DD4BF;">
+<section class="page" data-module="incision" data-assignment="1" style="--m:#0D9488;--m2:#2DD4BF;">
   <div class="blank-head"><span class="blank-mod">Incision Academy</span><span class="blank-title">Assignment 01</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1882,7 +1951,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 07 · Incision Academy</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#0D9488;--m2:#2DD4BF;">
+<section class="page" data-module="incision" data-assignment="2" style="--m:#0D9488;--m2:#2DD4BF;">
   <div class="blank-head"><span class="blank-mod">Incision Academy</span><span class="blank-title">Assignment 02</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1896,7 +1965,7 @@ h1,h2,h3,p{margin:0;}
   <footer class="p-foot"><span>Module 07 · Incision Academy</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
 
-<section class="page" style="--m:#0D9488;--m2:#2DD4BF;">
+<section class="page" data-module="incision" data-assignment="3" style="--m:#0D9488;--m2:#2DD4BF;">
   <div class="blank-head"><span class="blank-mod">Incision Academy</span><span class="blank-title">Assignment 03</span></div>
   <div class="blank-area" title="Click to upload assignment scan">
     <div class="blank-fallback">
@@ -1909,7 +1978,6 @@ h1,h2,h3,p{margin:0;}
   </div>
   <footer class="p-foot"><span>Module 07 · Incision Academy</span><span>Page <span class="pg-num"></span></span></footer>
 </section>
-
 
 
 <!-- ============================================================
@@ -1948,13 +2016,13 @@ h1,h2,h3,p{margin:0;}
 </main>
 
 <!-- ============================================================
-     EDITABLE / IMAGE UPLOAD LOGIC
+     EDITABLE / IMAGE UPLOAD / MODULE MANAGEMENT LOGIC
      ============================================================ -->
 <script>
 (function(){
   'use strict';
 
-  /* ---------- 1. Make selected text elements editable ---------- */
+  /* ---------- 1. Editable text ---------- */
   var editSelectors = [
     '.info-val',
     '.hero-copy h1',
@@ -1987,12 +2055,17 @@ h1,h2,h3,p{margin:0;}
     '.section-label'
   ];
 
-  editSelectors.forEach(function(sel){
-    document.querySelectorAll(sel).forEach(function(el){
-      el.setAttribute('contenteditable', 'true');
-      el.setAttribute('spellcheck', 'false');
+  function makeEditable(root){
+    editSelectors.forEach(function(sel){
+      root.querySelectorAll(sel).forEach(function(el){
+        if (el.hasAttribute('contenteditable')) return;
+        el.setAttribute('contenteditable', 'true');
+        el.setAttribute('spellcheck', 'false');
+      });
     });
-  });
+  }
+
+  makeEditable(document);
 
   /* ---------- 2. Prevent Enter in single-line editable elements ---------- */
   document.addEventListener('keydown', function(e){
@@ -2003,7 +2076,7 @@ h1,h2,h3,p{margin:0;}
     e.preventDefault();
   });
 
-  /* ---------- 3. Force plain-text paste (no stray formatting) ---------- */
+  /* ---------- 3. Force plain-text paste ---------- */
   document.addEventListener('paste', function(e){
     var el = e.target;
     if (!el.isContentEditable) return;
@@ -2012,43 +2085,147 @@ h1,h2,h3,p{margin:0;}
     try { document.execCommand('insertText', false, text); } catch(err) {}
   });
 
-  /* ---------- 4. Image upload slots (assignment scans + profile photo) ---------- */
-  function setupSlot(slot){
-    var input = document.createElement('input');
-    input.type = 'file';
-    input.accept = 'image/*';
-    input.style.display = 'none';
-    document.body.appendChild(input);
+  /* ---------- 4. Image upload — event delegation ---------- */
+  var activeSlot = null;
+  var sharedInput = null;
 
-    slot.addEventListener('click', function(e){
-      e.preventDefault();
-      input.click();
-    });
+  function getSharedInput(){
+    if (!sharedInput){
+      sharedInput = document.createElement('input');
+      sharedInput.type = 'file';
+      sharedInput.accept = 'image/*';
+      sharedInput.style.display = 'none';
+      document.body.appendChild(sharedInput);
 
-    input.addEventListener('change', function(e){
-      var file = e.target.files && e.target.files[0];
-      if (!file) return;
+      sharedInput.addEventListener('change', function(e){
+        if (!activeSlot) return;
+        var file = e.target.files && e.target.files[0];
+        if (!file){ activeSlot = null; return; }
 
-      var reader = new FileReader();
-      reader.onload = function(ev){
-        var img = slot.querySelector('.assignment-img, .photo-img');
-        var fb  = slot.querySelector('.blank-fallback, .photo-fallback');
-        if (img) {
-          img.onerror = function(){
-            this.style.display = 'none';
-            if (fb) fb.style.display = '';
-          };
-          img.src = ev.target.result;
-          img.style.display = 'block';
-        }
-        if (fb) fb.style.display = 'none';
-      };
-      reader.readAsDataURL(file);
-      input.value = '';
+        var slot = activeSlot;
+        var reader = new FileReader();
+        reader.onload = function(ev){
+          var img = slot.querySelector('.assignment-img, .photo-img');
+          var fb  = slot.querySelector('.blank-fallback, .photo-fallback');
+          if (img){
+            img.src = ev.target.result;
+            img.style.display = 'block';
+          }
+          if (fb) fb.style.display = 'none';
+        };
+        reader.readAsDataURL(file);
+        sharedInput.value = '';
+        activeSlot = null;
+      });
+    }
+    return sharedInput;
+  }
+
+  document.addEventListener('click', function(e){
+    var slot = e.target.closest('.blank-area, .photo-slot');
+    if (!slot) return;
+    e.preventDefault();
+    activeSlot = slot;
+    getSharedInput().click();
+  });
+
+  /* ---------- 5. Module page management ---------- */
+
+  function getAssignmentPages(moduleId){
+    return Array.prototype.slice.call(
+      document.querySelectorAll('.page[data-module="' + moduleId + '"][data-assignment]')
+    ).sort(function(a, b){
+      return parseInt(a.dataset.assignment, 10) - parseInt(b.dataset.assignment, 10);
     });
   }
 
-  document.querySelectorAll('.blank-area, .photo-slot').forEach(setupSlot);
+  function updateModuleCount(moduleId){
+    var pages = getAssignmentPages(moduleId);
+    var divider = document.querySelector('.page--module[data-module="' + moduleId + '"]');
+    if (!divider) return;
+
+    divider.querySelectorAll('.meta-chip').forEach(function(chip){
+      if (chip.textContent.toLowerCase().indexOf('assignment') !== -1){
+        var num = String(pages.length).padStart(2, '0');
+        chip.innerHTML = '<span>' + num + '</span> Assignments';
+      }
+    });
+
+    var removeBtn = divider.querySelector('.mod-btn.remove');
+    if (removeBtn){
+      var disable = pages.length <= 1;
+      removeBtn.disabled = disable;
+      if (disable){
+        removeBtn.style.opacity = '.35';
+        removeBtn.style.pointerEvents = 'none';
+      } else {
+        removeBtn.style.opacity = '';
+        removeBtn.style.pointerEvents = '';
+      }
+    }
+  }
+
+  function updatePageCount(){
+    var info = document.getElementById('page-count-info');
+    if (info){
+      var count = document.querySelectorAll('.page').length;
+      info.textContent = 'A4 · ' + count + ' pages · click text to edit · click images to upload';
+    }
+  }
+
+  function addAssignment(moduleId){
+    var pages = getAssignmentPages(moduleId);
+    if (pages.length === 0) return;
+
+    var last = pages[pages.length - 1];
+    var newPage = last.cloneNode(true);
+
+    var lastNum = parseInt(last.dataset.assignment, 10) || pages.length;
+    var newNum = lastNum + 1;
+    var padded = String(newNum).padStart(2, '0');
+
+    newPage.dataset.assignment = newNum;
+
+    var title = newPage.querySelector('.blank-title');
+    if (title) title.textContent = 'Assignment ' + padded;
+
+    var img = newPage.querySelector('.assignment-img');
+    if (img){
+      img.src = '';
+      img.style.display = 'none';
+      img.alt = 'Assignment ' + padded;
+    }
+
+    var fb = newPage.querySelector('.blank-fallback');
+    if (fb) fb.style.display = '';
+
+    last.parentNode.insertBefore(newPage, last.nextSibling);
+
+    makeEditable(newPage);
+    updateModuleCount(moduleId);
+    updatePageCount();
+  }
+
+  function removeAssignment(moduleId){
+    var pages = getAssignmentPages(moduleId);
+    if (pages.length <= 1) return;
+    var last = pages[pages.length - 1];
+    last.parentNode.removeChild(last);
+    updateModuleCount(moduleId);
+    updatePageCount();
+  }
+
+  /* Expose API globally */
+  window.Portfolio = {
+    addAssignment: addAssignment,
+    removeAssignment: removeAssignment
+  };
+
+  /* Initialise all module counts on load */
+  document.querySelectorAll('.page--module[data-module]').forEach(function(div){
+    updateModuleCount(div.dataset.module);
+  });
+  updatePageCount();
 
 })();
 </script>
